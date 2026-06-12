@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+    <script>
+      const heading = React.createElement("h1", {}, "Hello React");
+      console.log("---heading", heading);
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(heading);
+    </script>
+    <script>
+      const root2 = document.getElementById("root");
+      const updateSection = () => {
+        const element = `<div id="update-section">
+        <h2 id="heading">Heading ${new Date().toLocaleTimeString()}</h2>
+        <p>This is a paragraph.</p>
+      </div>`;
+        root2.innerHTML = element;
+      };
+      setInterval(() => {
+        updateSection();
+      }, 1000);
+    </script>
+  </body>
+</html>
